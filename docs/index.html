@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050606">
+<title>Sigma Mono — A signature in the curves</title>
+<meta name="description" content="A monospaced typeface with a cryptographic signature hidden in its letterforms. Follow one lowercase g from a line of code to a verifiable record.">
+<link rel="canonical" href="https://copyleftdev.github.io/sigma-mono/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sigma Mono — A signature in the curves">
+<meta property="og:description" content="A coding font in ten styles. Zoom into one letter, see the hidden bits and try signing your own copy.">
+<meta property="og:url" content="https://copyleftdev.github.io/sigma-mono/">
+<meta property="og:image" content="https://copyleftdev.github.io/sigma-mono/preview/story.png">
+<meta property="og:image:alt" content="The lowercase g in Sigma Mono drawn with silver points and a lime scan line.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/SigmaMono-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/SigmaMono-Medium.woff2" crossorigin>
+<link rel="stylesheet" href="story.css">
+<script defer src="regular.js"></script><script defer src="film.js"></script><script defer src="story.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="tray" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="studio" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 8h18M9 8v13"/></symbol>
+ <symbol id="top" viewBox="0 0 24 24"><path d="M4 4h16M5 18l7-8 7 8"/></symbol>
+ <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M4.5 2.1v15.8L18 10Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M4 3h4v14H4zM12 3h4v14h-4z"/></symbol>
+ <symbol id="list" viewBox="0 0 22 22"><path d="M2 5h3m3 0h12M2 11h3m3 0h12M2 17h3m3 0h12"/></symbol>
+ <symbol id="back" viewBox="0 0 22 22"><path d="M4 9a8 8 0 1 1 1 7M4 3v6h6"/></symbol>
+</svg>
+<a class="skip" href="#specimen">Skip to specimen</a>
+<header class="bar">
+ <a class="brand" href="#story"><img src="mark.svg" alt="" width="32" height="32">Sigma Mono</a>
+ <nav aria-label="Main"><a aria-current="location" href="#story">Story</a><a href="#specimen">Specimen</a><a href="#attribution">Attribution</a></nav>
+ <div class="tools">
+  <button id="sound" aria-pressed="false" aria-label="Sound off"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+  <a class="download" href="SigmaMono-v0.2.zip" download><svg class="icon"><use href="#tray"/></svg>Download</a>
+  <button class="menubtn" aria-label="Navigation" aria-expanded="false"><svg class="icon"><path d="M2 6h18M2 15h18"/></svg></button>
+ </div>
+</header>
+<main>
+ <div id="story">
+  <div class="screen">
+   <canvas id="film" aria-hidden="true"></canvas>
+   <div class="storycopy">
+    <section class="scene current hero" data-time="0" data-name="Sigma Mono">
+     <h1>Sigma Mono<span class="cursor"></span></h1>
+     <p>A monospaced typeface with a cryptographic signature hidden in its letterforms.</p>
+     <div class="actions"><button class="btn primary start"><svg class="icon"><use href="#play"/></svg>Play story</button><a class="btn" href="studio.html"><svg class="icon"><use href="#studio"/></svg>Open studio</a></div>
+    </section>
+    <section class="scene" data-time="6" data-name="Movable type">
+
+     <h2>One letter.<br>Many pages.</h2>
+     <p>Printers set individual pieces of type, inked them, then used them again. A single <i>g</i> could appear in a thousand different stories.</p>
+    </section>
+    <section class="scene" data-time="15" data-name="Code">
+
+     <h2>Type found<br>a grid.</h2>
+     <p>In a code editor, every character in Sigma Mono gets the same width. Brackets line up. A zero stands apart from a capital O.</p>
+    </section>
+    <section class="scene" data-time="24" data-name="The handoff">
+
+     <h2>Who made<br>the type?</h2>
+     <p>An AI assistant adds a font to a build but leaves the credits behind. What if the letters could carry a link back to the maker?</p>
+    </section>
+    <section class="scene" data-time="33" data-name="Inside the g">
+
+     <h2>Seven bits<br>inside a <em>g</em>.</h2>
+     <p>A different starting point draws the same loop. Sigma uses that choice to store four bits on the outer curve and three on the inner one.</p>
+    </section>
+    <section class="scene" data-time="43" data-name="Signed record">
+
+     <h2>Sign the<br>release.</h2>
+     <p>Bits from hundreds of letters form a signed record. The designer shares a public key. A collaborator uses it to check the signature before shipping.</p>
+    </section>
+    <section class="scene" data-time="54" data-name="Recovery">
+
+     <h2>A trail back<br>to the maker.</h2>
+     <p>A site strips out unused characters. If the complete Latin group survives, a designer can still recover the signed record and look up the signer.</p>
+    </section>
+    <section class="scene" data-time="64" data-name="Attribution">
+
+     <h2>Keep credit<br>in the type.</h2>
+     <p>Use the font file to trace the type designer. The signature can’t tell you who wrote the code on screen.</p>
+     <div class="actions"><a class="btn primary" href="#attribution">Test the signature</a><a class="btn" href="studio.html"><svg class="icon"><use href="#studio"/></svg>Open studio</a></div>
+    </section>
+   </div>
+   <div class="transport">
+    <button class="transport-btn" aria-label="Next chapter"><svg class="icon mouse" viewBox="0 0 18 26"><rect x="2" y="1" width="14" height="24" rx="7"/><path d="M9 6v5"/></svg><svg class="icon state-icon" hidden><use href="#play"/></svg><span>Scroll to explore</span></button>
+    <div class="timeline">
+     <output id="clock" for="seek">00:00</output>
+     <label class="track"><span class="rail"></span><span class="ticks"></span><input aria-label="Story position" type="range" id="seek" min="0" max="72" step="0.1" value="0"></label>
+     <span class="duration">01:12</span>
+    </div>
+    <div class="chapters"><button class="chapterbtn" aria-label="Chapters" aria-expanded="false" aria-controls="chapters"><svg class="icon"><use href="#list"/></svg><span>Chapters</span></button><div id="chapters" hidden></div></div>
+   </div>
+   <div class="announcement" role="status"></div>
+  </div>
+ </div>
+ <section class="page" id="specimen">
+
+  <div class="sectionhead"><h2>Try Sigma Mono.</h2><a class="textlink" href="studio.html"><svg class="icon"><use href="#studio"/></svg>Open studio</a></div>
+  <div class="edits">
+    <span class="weight"><select id="weight" aria-label="Weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select><svg class="icon" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></span>
+    <button aria-pressed="false" id="italic" title="Italic" aria-label="Italic">I</button>
+    <label class="size"><input id="sizes" aria-label="Text size" type="range" min="14" max="96" value="42"><output for="sizes">42px</output></label>
+    <button id="restore" aria-label="Reset specimen"><svg class="icon"><use href="#back"/></svg>Reset</button>
+  </div>
+  <textarea id="sample" spellcheck="false" aria-label="Edit the specimen" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Type here…">const glyph = font.get("g");
+0O  1lI  {} []  =&gt;  !=
+The quick brown fox jumps.</textarea>
+  <div class="meta"><span>Type to edit</span><span>5 weights / 10 styles</span></div>
+ </section>
+ <section class="page" id="attribution">
+
+  <div class="about">
+    <div><h2>Check the<br>signature.</h2>
+     <p>Before you credit a release, compare the signer’s public key with one the maker shared independently. Then check the signed record.</p>
+     <p>Try changing a single byte in the digest. Your browser checks the signature again using the original public key.</p>
+    </div>
+    <div class="lab">
+     <div class="labtitle"><span>Regular / SM02</span><span>164 bytes</span></div>
+     <div class="proofdata"><span>Ed25519 public key</span><code id="key"></code></div>
+     <div class="proofdata"><span>Font digest</span><code id="digest"></code></div>
+     <div class="result"><button class="btn" id="change">Change one byte</button><output id="result" aria-live="polite">Checking…</output></div>
+    </div>
+  </div>
+  <details open><summary>What does this check prove?</summary><p>This demo checks the signature on a record extracted from Sigma Mono Regular. To verify an entire font, use the verifier in the <a href="SigmaMono-v0.2.zip" download>download</a> with a trusted key. It also checks the outlines, metrics, covered tables and embedded bits.</p></details>
+  <details><summary>What’s inside the 164 bytes?</summary>
+   <dl class="record">
+    <dt>Signature · 64 bytes</dt><dd>Ed25519 binds the following four fields to the signer’s key.</dd>
+    <dt>Format · 4 bytes</dt><dd>SM02 tells the verifier how to read this version of the record.</dd>
+    <dt>Public key · 32 bytes</dt><dd>Compare it with the designer’s published key to check the source.</dd>
+    <dt>Creator fingerprint · 32 bytes</dt><dd>A SHA-256 hash lets you check a proposed public handle without storing its spelling in the outlines.</dd>
+    <dt>Font digest · 32 bytes</dt><dd>The verifier recalculates this hash from the outlines and selected font data. A mismatch flags a changed release.</dd>
+   </dl>
+  </details>
+  <details><summary>How can I sign my own copy?</summary><p>Open the <a href="studio.html">studio</a>, enter a public handle and save a protected backup of your signing key. Share the public key separately so others can compare it. A valid signature establishes control of a key. Identity and ownership need independent evidence.</p></details>
+  <details><summary>What survives an edit or a screenshot?</summary><p>The Latin, symbols and Braille groups each carry a copy with Reed–Solomon error correction. If a copy survives, you can recover a historical record. An altered font can fail the full check. Redrawing enough letters can erase the mark. Plain text and screenshots contain no outline data and can’t prove authorship or AI use.</p></details>
+ </section>
+</main>
+<footer><a class="brand" href="#story"><img src="mark.svg" alt="" width="28" height="28">Sigma Mono</a><a href="https://www.shmh.de/exhibitions/the-printing-trade-in-the-museum-of-work/" target="_blank" rel="noopener">Notes on movable type</a><a href="https://github.com/copyleftdev/sigma-mono">GitHub</a><a href="#story">Back to top <svg class="icon"><use href="#top"/></svg></a></footer>
+<audio id="score" src="signal.mp3" preload="none"></audio>
+</body>
+</html>

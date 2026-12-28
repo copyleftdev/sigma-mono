@@ -1,0 +1,33 @@
+# Local development
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+custom/
+*.pyc
+*.local
+.DS_Store
+
+# Signing material and local configuration
+*.sigmakey
+*.pem
+*.key
+*.p12
+*.pfx
+*.dat
+.env
+.env.*
+*.secrets
+
+# Local hosting, design notes, and review captures
+sites/
+.openai/
+.smesh-mcp/
+.impeccable/
+PRODUCT.md
+DESIGN.md
+# The archived original release is served from docs/
+/dist/*.html
+/dist/*.zip
+/dist/SHA256SUMS*

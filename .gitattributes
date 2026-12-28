@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.woff2 binary
+*.ttf binary
+*.mp3 binary
+*.sig binary
+*.zip binary
+*.png binary
+docs/studio.html linguist-generated=true
+docs/regular.js linguist-generated=true
+docs/fonts/* linguist-generated=true
+dist/* linguist-generated=true

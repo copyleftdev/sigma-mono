@@ -1,0 +1,9 @@
+fonttools==4.66.1
+skia-pathops==0.9.2
+Brotli==1.2.0
+uharfbuzz==0.57.0
+freetype-py==2.5.1
+pytest>=8,<10
+opentype-sanitizer==9.2.0
+cryptography==50.0.1
+reedsolo==1.7.0

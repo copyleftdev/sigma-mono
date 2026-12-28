@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src blob: data:; img-src data:; connect-src 'none'">
+<meta name="theme-color" content="#050606">
+<title>Sigma Mono Studio</title>
+<style>{{CSS}}</style>
+</head>
+<body data-tool="proof">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+ <symbol id="logo" viewBox="0 0 36 36"><path fill="currentColor" stroke="none" d="M1 3H35L30 10H15L22 18 15 26H35L30 33H1L14 18ZM23 15H34L29 21H23L25.6 18Z"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol id="i-print" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 18 1m-18 3a11 11 0 0 1-.5 4M6 12a6 6 0 1 1 12 0q0 5 1.7 7M6 14a15 15 0 0 1-1 6m3 1q1-3 1-9a3 3 0 0 1 6 0q0 6 1.5 9M12 12q0 6-1 10m10-8 .5 2"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></symbol>
+ <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+ <symbol id="i-path" viewBox="0 0 24 24"><path d="M2 17h5v5H2zM17 2h5v5h-5zM5 17Q7 7 17 5M5 17V5h12"/><circle cx="5" cy="5" r="2.5" fill="currentColor"/></symbol>
+ <symbol id="i-particles" viewBox="0 0 24 24"><path stroke-width="3" stroke-linecap="round" d="M5 5h.1M12 5h.1M19 5h.1M5 12h.1M12 12h.1M19 12h.1M5 19h.1M12 19h.1M19 19h.1"/></symbol>
+ <symbol id="i-solid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 22 7v10l-10 6L2 17V7z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q.3 7 8.5 11 8.2-4 8.5-11V5ZM8 11l3 3 5-5"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+</svg>
+<header>
+ <nav aria-label="Studio">
+  <a class="brand" href="index.html" aria-label="Sigma Mono opening page" title="Return to story"><svg><use href="#logo"/></svg>Sigma Mono</a>
+  <h1>Studio</h1>
+  <div class="tabs">
+   <a href="#proof" aria-current="page"><svg><use href="#i-code"/></svg>Editor</a>
+   <a href="#glyphs"><svg><use href="#i-grid"/></svg>Glyphs</a>
+   <a href="#mark"><svg><use href="#i-print"/></svg>Signature</a>
+  </div>
+  <a class="storyLink" href="index.html">Story</a>
+  <button class="primary download" disabled><svg><use href="#i-save"/></svg><span>Download<small> family</small></span></button>
+ </nav>
+</header>
+<main>
+ <div id="workspace">
+  <section id="proof" class="editor" aria-label="Code editor">
+   <div class="files toolbar">
+    <div id="examples" role="group" aria-label="Load example"></div>
+    <div class="actions">
+     <button id="invert" aria-label="Toggle editor colors" aria-pressed="false" title="Toggle editor colors"><svg><use href="#i-light"/></svg></button>
+     <button id="copyCode" aria-label="Copy code" title="Copy code"><svg><use href="#i-copy"/></svg></button>
+     <button id="reset" aria-label="Restore current example" title="Restore example"><svg><use href="#i-reset"/></svg></button>
+     <button id="expand" aria-label="Expand editor" aria-pressed="false" title="Expand editor"><svg><use href="#i-expand"/></svg></button>
+    </div>
+   </div>
+   <div class="page">
+    <pre id="gutter" aria-hidden="true"></pre>
+    <div class="buffer">
+     <pre id="colored" aria-hidden="true"></pre>
+     <textarea id="code" aria-label="Edit code in Sigma Mono" aria-describedby="editHint" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+    </div>
+   </div>
+   <div class="readout editor-foot"><span id="editHint">Select a character to inspect</span><button id="typePanel" aria-controls="deck" aria-pressed="false"><svg><use href="#i-sliders"/></svg>Type controls</button><span id="location"></span></div>
+  </section>
+
+  <section id="glyphs" class="glyphs" aria-label="Glyph browser" hidden>
+   <div class="toolbar glyph-nav">
+    <label class="select"><span class="sr">Character set</span><select id="category"></select></label>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" aria-label="Find a glyph or Unicode value" placeholder="Glyph or U+0067"></label>
+   </div>
+   <div id="matrix" aria-label="Select a character to inspect"></div>
+   <div class="readout"><span id="glyphCount"></span><button id="copyGlyph"><svg><use href="#i-copy"/></svg>Copy character</button></div>
+  </section>
+
+  <section id="mark" class="mark" aria-label="Signature" hidden>
+   <div class="sign-top">
+    <h2>Signature</h2>
+    <p>Sign all ten styles with a personal mark. Everything stays in this tab until you download a file.</p>
+   </div>
+   <div class="signature">
+    <div class="mark-row">
+     <svg id="mini" viewBox="-190 -1000 980 1320" aria-label="Live contour preview" role="img"></svg>
+     <div><label for="label">Personal mark</label>
+     <input type="text" id="label" autocomplete="off" spellcheck="false" placeholder="Public handle or phrase" maxlength="128"></div>
+    </div>
+    <div id="keyState" role="status"></div>
+    <div class="key-label">Mark fingerprint<button data-copy="fingerprint" aria-label="Copy mark fingerprint" title="Copy mark fingerprint"><svg><use href="#i-copy"/></svg></button></div>
+    <output id="fingerprint" for="label"></output>
+    <div class="key-label"><span id="signerLabel">Project public key · Ed25519</span><button data-copy="signer" aria-label="Copy public key" title="Copy public key"><svg><use href="#i-copy"/></svg></button></div>
+    <output id="signer"></output>
+    <details id="keys">
+     <summary id="keyAction">Restore a signing key</summary>
+     <div class="key-body">
+      <div id="keyHelp">Only unlock a backup in a trusted copy of this studio. To start with a new key, enter a public mark above.</div>
+      <label for="password">Backup passphrase</label>
+      <input id="password" type="password" autocomplete="new-password" maxlength="512" placeholder="At least 14 characters">
+      <div id="saveForm" hidden>
+       <label for="confirm">Repeat passphrase</label>
+       <input id="confirm" type="password" autocomplete="new-password" maxlength="512">
+       <button id="saveKey" class="secondary">Save encrypted key</button>
+      </div>
+      <div id="loadForm">
+       <label for="keyFile">Existing .sigmakey backup</label>
+       <input id="keyFile" type="file" accept=".sigmakey">
+       <button id="loadKey" class="secondary">Unlock key</button>
+      </div>
+      <div id="keyNotice" role="status"></div>
+     </div>
+    </details>
+    <details>
+     <summary>How the mark works</summary>
+     <p>The green points show where each contour begins. Moving the start changes the hidden bits and keeps the printed shape intact. The signature covers the outlines, spacing and selected settings. Plain text and screenshots carry no contour data.</p>
+     <p>Each group holds a complete copy. Reed–Solomon correction can recover a record within these aligned byte limits.</p>
+     <dl class="bands">
+      <div><dt>Latin</dt><dd>26 correctable bytes</dd></div>
+      <div><dt>Symbols</dt><dd>20 correctable bytes</dd></div>
+      <div><dt>Braille</dt><dd>42 correctable bytes</dd></div>
+     </dl>
+     <p>Compare the public key with one shared independently by the designer. Recovery alone can’t establish that a font is unchanged.</p>
+    </details>
+    <p id="checkState" role="status">Checking embedded fonts locally…</p>
+    <button class="primary download" disabled><svg><use href="#i-save"/></svg><span>Download<small> family</small></span></button>
+    <div id="feedback" role="status"></div>
+   </div>
+  </section>
+
+  <div id="split" role="separator" aria-label="Editor and inspector widths" aria-orientation="vertical" tabindex="0" aria-valuemin="45" aria-valuemax="70" aria-valuenow="60" title="Drag to resize or double-click to reset"></div>
+  <section id="inspector" aria-label="Glyph inspector">
+   <div class="toolbar inspect-head">
+    <h2>Glyph inspector</h2>
+    <div class="view" role="group" aria-label="Glyph rendering">
+     <button data-mode="particles" aria-pressed="true" aria-label="Particles" title="Particles"><svg><use href="#i-particles"/></svg></button>
+     <button data-mode="outline" aria-pressed="false" aria-label="Outline" title="Outline"><svg><use href="#i-path"/></svg></button>
+     <button data-mode="solid" aria-pressed="false" aria-label="Solid" title="Solid"><svg><use href="#i-solid"/></svg></button>
+    </div>
+   </div>
+   <div class="stage" id="stage" data-mode="particles">
+    <div id="art">
+     <canvas id="particles" aria-hidden="true"></canvas>
+     <svg id="outline" role="img" aria-label="Selected glyph with its start points"></svg>
+    </div>
+    <div class="readGlyph"><span id="glyphName"></span><span id="width">600 units</span></div>
+    <div class="nudge">
+     <button id="prev" aria-label="Previous glyph" title="Previous glyph"><svg><use href="#i-back"/></svg></button>
+     <button id="next" aria-label="Next glyph" title="Next glyph"><svg><use href="#i-back"/></svg></button>
+    </div>
+    <div class="zoom">
+     <button id="smaller" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+     <button id="scale" aria-label="Reset zoom and pan" title="Reset zoom and pan">100%</button>
+     <button id="larger" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+    </div>
+    <div id="empty" hidden>Space</div>
+   </div>
+   <div class="readout glyph-foot"><span id="contours"></span><span id="capacity"></span><span id="bits"></span></div>
+  </section>
+ </div>
+ <section class="deck" id="deck" aria-label="Type controls">
+  <div class="settings">
+   <div class="font">
+    <label class="select"><span class="sr">Weight</span>
+     <select id="weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select>
+    </label>
+    <button id="italic" aria-label="Italic" aria-pressed="false" title="Toggle italic"><i>I</i></button>
+   </div>
+   <label class="range size"><span>Size</span><input aria-label="Font size" id="size" type="range" min="11" max="48" value="20"><output for="size">20 px</output></label>
+   <label class="range height"><span>Line height</span><input aria-label="Line height" id="spacing" type="range" min="1.1" max="2.4" step="0.05" value="1.65"><output for="spacing">1.65</output></label>
+   <label class="select zero"><span class="sr">Zero style</span><select id="zero"><option value="dot">Dotted 0</option><option value="slash">Slashed 0</option><option value="plain">Plain 0</option></select></label>
+   <label class="switch"><input id="calt" type="checkbox" checked>Ligatures</label>
+   <button id="defaults" aria-label="Reset type controls" title="Reset type controls"><svg><use href="#i-reset"/></svg></button>
+  </div>
+  <div class="compare">
+   <div class="line" id="sample" aria-label="Character comparison">0O 1lI i!| {}[] =&gt; != === &lt;=</div>
+   <div class="alts">
+    <label><input id="ss01" type="checkbox">Alternate a</label>
+    <label><input id="ss02" type="checkbox">Serifed l</label>
+    <label><input id="ss03" type="checkbox">Simple i</label>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <a href="#mark" id="health"><svg><use href="#i-verified"/></svg><span>Verifying styles…</span></a>
+ <span id="counts"></span>
+ <a class="barcode" href="#mark" aria-label="Inspect the embedded fingerprint"><span id="barcodeText"></span><svg id="bars" viewBox="0 0 384 64" aria-hidden="true"></svg></a>
+ <span class="version">v{{VERSION}}</span>
+</footer>
+<div id="notice" role="status"></div>
+<script>{{DATA}}
+{{PERSONALIZE}}
+{{SCRIPT}}</script>
+</body>
+</html>
