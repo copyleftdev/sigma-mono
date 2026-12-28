@@ -8,7 +8,7 @@ Start with the lowercase `g`. You can draw its outer loop from several different
 
 Across the family, those tiny decisions carry a signed record. If a font lands in your project without its credits, you have a way to check where it came from.
 
-[![Sigma Mono Studio showing TypeScript beside the lowercase g and its two contour starts](docs/preview/studio.png)](https://copyleftdev.github.io/sigma-mono/studio.html)
+[![The silver lowercase g on the Sigma Mono opening page](docs/preview/story.png)](https://copyleftdev.github.io/sigma-mono/)
 
 ## Put it in your editor
 
@@ -67,6 +67,8 @@ The outlines are unhinted. Rendering at small sizes varies by platform. Extra te
 ## See what the letter carries
 
 Open the [studio](https://copyleftdev.github.io/sigma-mono/studio.html) and select the `g` in `font.get("g")`. Switch the inspector to **Outline**. The two green points mark where the loops start. In the published Regular face you’ll see `0111` and `011`.
+
+[![Sigma Mono Studio showing TypeScript beside the lowercase g and its two contour starts](docs/preview/studio.png)](https://copyleftdev.github.io/sigma-mono/studio.html)
 
 For a second experiment, [change one byte of the signed record](https://copyleftdev.github.io/sigma-mono/#attribution). Your browser checks the signature again. Restore the byte and watch the result change back.
 

@@ -31,7 +31,8 @@ function show(time){
  const prev=t;
  t=Math.max(0,Math.min(duration,time));
  if(Math.abs(t-72)<.008)t=72;
- const index=cuts.findLastIndex(v=>t>=v);
+ let index=cuts.length-1;
+ while(index>0&&t<cuts[index])index--;
  if(index!==chapter){
    for(const [i,s] of scenes.entries()){
      s.classList.toggle('current',i===index);
@@ -114,14 +115,14 @@ function onScroll(){
  const prev=active;active=scrollY<=extent+innerHeight*.92;
  document.body.classList.toggle('below',scrollY>extent+4);
  for(let a of nav.children)if(a.hash==='#'+section)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
- if(!running)show(scrollY/extent*72);
+ if(!running)show(extent>0?scrollY/extent*72:0);
  if(!running&&t===72)audio.pause();
  if(!active&&prev)dismiss();
  if(active&&!prev)dirty=true;
 }
 function size(){
  extent=stage.offsetHeight-screen.offsetHeight;
- window.film.resize();onScroll();dirty=true;
+ window.film?.resize?.();onScroll();dirty=true;
 }
 window.addEventListener('resize',size);
 window.addEventListener('scroll',onScroll,{passive:true});
@@ -152,7 +153,9 @@ function frame(now){
  }
  if(active&&(dirty||(!media.matches&&now-previous>=32))){
   anim=media.matches?0:now/1000;
-  window.film.paint(t,anim,media.matches);previous=now;dirty=false;
+  if(window.film)window.film.paint(t,anim,media.matches);
+  else $('#hero-g').hidden=chapter!==0&&chapter!==7;
+  previous=now;dirty=false;
  }
  requestAnimationFrame(frame);
 }

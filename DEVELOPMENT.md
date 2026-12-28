@@ -38,7 +38,7 @@ mkdir -p build
 python3 tools/standalone.py build/SigmaMono-Story.html
 ```
 
-Edit the story directly in `docs/index.html`, `story.css`, `film.js` and `story.js`. The optional score starts muted. The export checks that the published Regular glyph still holds the seven bits shown in the story. A different signing key can change those bits. Update the example and tests together for a new release.
+Edit the story directly in `docs/index.html`, `story.css`, `film.js` and `story.js`. The optional score starts muted. The opening letter loads as a transparent image before the animation runs. Use `python3 tools/render_glyph.py` to regenerate it from the Regular outline with Playwright and Chromium. The export checks that the published Regular glyph still holds the seven bits shown in the story. A different signing key can change those bits. Update the example and tests together for a new release.
 
 ## Build a local family
 

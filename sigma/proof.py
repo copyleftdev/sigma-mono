@@ -5,6 +5,7 @@ import json
 import argparse
 from pathlib import Path
 from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
 from .build import ROOT, VERSION
 from .mark import inspect, groups, mask, CODECS, SHIFTS
 from .keys import ROUNDS
@@ -35,6 +36,9 @@ def proof(folder, output=None):
                 )
             )
             if path.stem == "SigmaMono-Regular":
+                pen = SVGPathPen(font.getGlyphSet())
+                font.getGlyphSet()["g"].draw(pen)
+                initial_g = pen.getCommands()
                 names = font.getGlyphOrder()
                 cmap = {chr(i): font.getGlyphID(n) for i, n in font.getBestCmap().items()}
                 project = key
@@ -59,6 +63,7 @@ def proof(folder, output=None):
     html = (sources / "template.html").read_text()
     for token, value in [
         ("VERSION", VERSION),
+        ("INITIAL_G", initial_g),
         ("CSS", (sources / "proof.css").read_text()),
         ("DATA", "\n".join(f"const {k}={json.dumps(v)};" for k, v in data.items())),
         ("PERSONALIZE", (sources / "personalize.js").read_text()),

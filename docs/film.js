@@ -1,106 +1,19 @@
 /* The film is sampled in seconds. Every frame can be reconstructed in either direction. */
 (() => {
 'use strict';
-const canvas=document.querySelector('#film'), c=canvas.getContext('2d',{alpha:false});
+const canvas=document.querySelector('#film'), c=canvas.getContext('2d');
+if(!c)return;
+const art=document.getElementById('hero-g');
+const edge=window.SIGMA.contours.flat().map(([x,y])=>[x-295,158.5-y]);
 const S=window.SIGMA, outline=new Path2D(S.path), lime='#b9ff42', paper='#f1f4ef', black='#050606';
 const clamp=v=>Math.max(0,Math.min(1,v)), mix=(a,b,u)=>a+(b-a)*u, smooth=u=>u*u*(3-2*u);
 const phase=(a,b,t)=>smooth(clamp((t-a)/(b-a)));
 const random=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-const svg=document.createElementNS('http://www.w3.org/2000/svg','path');
-svg.setAttribute('d',S.path);
-const length=svg.getTotalLength(), edge=[];
-for(let i=0;i<length;i+=1.8){
- const p=svg.getPointAtLength(i);
- edge.push([p.x-295,158.5-p.y]);
-}
-function layer(w,h){
- const el=document.createElement('canvas');
- el.width=w;el.height=h;return el.getContext('2d');
-}
 function point(x,y,z=0){
  const d=1/(1+.00042*z-.00019*x+.00007*y);
  return [(x*.954+y*.117-z*.445+26)*d,(y*.982-x*.145+z*.24-12)*d];
 }
-// Project densely sampled contour walls and a face of individually set microtype.
-// Cache the engraving at high resolution. Dust and scan light move in real time.
-function engraving(){
- const a=layer(2160,2400), r=random(40812);
- a.scale(2.4,2.4);a.translate(450,500);
- const dot=(x,y,w,h,color,alpha)=>{a.globalAlpha=alpha;a.fillStyle=color;a.fillRect(x,y,w,h)};
- const letters='00011001ag{};[]|XY@*+%#?0123456789';
- const type=()=>letters[Math.floor(r()*letters.length)];
- const draw=(x,y,z,w,col,v,letter=false)=>{
-   const [u,b]=point(x,y,z);
-   if(letter){
-    a.globalAlpha=v;a.font=Math.round(w)+'px Sigma';a.fillStyle=col;
-    a.fillText(type(),u-w*.29,b+w*.33);
-   }else dot(u,b,w,w,col,v);
- };
- for(let z=133;z>0;z-=2.6){
-   for(let i=0;i<edge.length;i++){
-     let [x,y]=edge[i], [nx,ny]=edge[(i+1)%edge.length];
-     const side=Math.abs((ny-y)*.62+(nx-x)*.3);
-     let v=clamp(.12+side*.33+r()*.24)*(.55+.45*(z%12<3));
-     if(i%4===0&&z%10<2.6)draw(x,y,z,6,'#c9d2d1',v,true);
-     if(r()<.08)continue;
-     draw(x,y,z,1+r()*.88,r()<.008?lime:'#c9d1d0',v);
-   }
- }
- const rim=(z,fill,stroke)=>{
-   a.beginPath();
-   let x0=-999,y0=-999;
-   for(const [x,y] of edge){
-     const [u,b]=point(x,y,z);
-     if(Math.hypot(x-x0,y-y0)>10){if(x0!==-999)a.closePath();a.moveTo(u,b)}
-     else a.lineTo(u,b);
-     x0=x;y0=y;
-   }
-   a.closePath();a.globalAlpha=1;
-   if(fill){a.fillStyle=fill;a.fill('evenodd')}
-   a.strokeStyle=stroke;a.lineWidth=1;a.stroke();
- };
- rim(0,'#151819','#e8f1ef');
- const mask=layer(600,800);
- mask.translate(0,550);mask.scale(1,-1);mask.fill(outline);
- const px=mask.getImageData(0,0,600,800).data;
- const on=(x,y)=>px[(Math.round(y+391.5)*600+Math.round(x+295))*4+3]>128;
- for(let y=-374;y<375;y+=2.3){
-   const shift=r()*2, dropout=r()<.04;
-   for(let x=-226+shift;x<226;x+=2.26){
-     if(!on(x,y)||r()<.03)continue;
-     const light=.85+.12*Math.sin(x*.02+y*.032)+.18*Math.cos(.042*y-.011*x);
-     let v=clamp((.23+r()*.91)*light)*(dropout?.47:1);
-     let tone=r()<.015?lime:'#f3f7f5';
-     const sz=1.12+1.16*r();
-     draw(x+r(),y+r(),0,sz,tone,v);
-   }
- }
- for(let y=-372;y<376;y+=10.3){
-   const offset=r()*6;
-   for(let x=-222+offset;x<228;x+=6.6){
-    if(!on(x,y)||r()<.12)continue;
-    const [u,b]=point(x,y);
-    dot(u-3,b-4.6,6,9,black,r()*.48);
-    draw(x,y,0,8+r()*4,r()<.043?lime:'#fff',.44+.56*r(),true);
-   }
- }
- for(let i=0;i<13500;i++){
-    const [x,y]=edge[Math.floor(r()*edge.length)],k=r()**3*10;
-    draw(x+(r()-.5)*k,y+(r()-.5)*k,r()*3,.5+r()*1.9,'#fff',.35+r()*.65);
- }
- for(let i=0;i<2350;i++){
-   let [x,y]=edge[Math.floor(r()*edge.length)],z=r()*135;
-   if(x<0&&r()<.46)continue;
-   const scatter=150*r()**3;
-   const [u,b]=point(x,y,z);
-   let xx=u+(r()-.34)*scatter,yy=b+(r()-.5)*scatter*.87;
-   let color=r()<.18?lime:paper;
-   if(r()<.84)dot(xx,yy,r()*2+.6,r()*2+.5,color,r()*.78);
-   else {a.fillStyle=color;a.globalAlpha=r()*.76;a.font=Math.floor(5+r()*7)+'px Sigma';a.fillText(type(),xx,yy)}
- }
- return a.canvas;
-}
-let W,H,D,X,Y,scale,portrait,art,mouseX=0,mouseY=0,mx=0,my=0,still=false;
+let W,H,D,X,Y,scale,portrait,mouseX=0,mouseY=0,mx=0,my=0,still=false;
 const dust=[], rng=random(8324);
 for(let i=0;i<1350;i++){
  let [x,y]=edge[Math.floor(rng()*edge.length)];
@@ -109,10 +22,14 @@ for(let i=0;i<1350;i++){
 }
 function resize(){
  W=canvas.clientWidth;H=canvas.clientHeight;D=Math.min(2,window.devicePixelRatio||1);
- canvas.width=W*D;canvas.height=H*D;
+ if(canvas.width!==W*D||canvas.height!==H*D){
+   canvas.width=W*D;canvas.height=H*D;
+ }
  portrait=matchMedia('(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5)').matches;
- X=W*(portrait?.5:.736);Y=H*(portrait?(H<710?.291:.31):.51);
- scale=portrait?Math.min(W/820,H/(H<710?2240:2060)):Math.min(W/1410,H/1190);
+ X=W*(portrait?.5:.736);Y=H*(portrait?(H<=710?.291:.31):.51);
+ if(portrait)Y+=Math.max(0,70-H*.113);
+ scale=portrait?Math.min(W/820,H/(H<=710?2220:2060)):Math.min(W/1410,H/1190);
+ art.style.left=X+'px';art.style.top=Y+'px';art.style.width=900*scale+'px';
 }
 function line(x,y,u,v,col,w=1){
  c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
@@ -140,20 +57,23 @@ function sparks(sec,density=1){
  }
  c.restore();
 }
-function sculpture(sec,end=false){
- if(!art)art=engraving();
- let k=scale*(1+.009*Math.sin(sec*.7));
+function sculpture(sec,end,zoom){
+ // Keep the actual engraving in the HTML. The drawing surface is transparent,
+ // so the letter also survives a disabled, interrupted or lost canvas context.
+ const breath=1+.009*Math.sin(sec*.7),k=scale*breath;
+ const panX=mx*scale*11,panY=Math.sin(sec*.81)*4+my*scale*8;
+ const angle=Math.sin(sec*.42)*.018+mx*.023;
+ art.style.opacity=c.globalAlpha;
+ art.style.transform='translate(-50%,-50%) scale('+zoom+') translate('+panX+'px,'+panY+'px) rotate('+angle+'rad) matrix(1,'+(my*.018)+','+(mx*.024)+',1,0,0) scale('+breath+')';
  c.save();
- c.translate(X+mx*scale*11,Y+Math.sin(sec*.81)*4+my*scale*8);
- c.rotate(Math.sin(sec*.42)*.018+mx*.023);c.transform(1,my*.018,mx*.024,1,0,0);
+ c.translate(X+panX,Y+panY);
+ c.rotate(angle);c.transform(1,my*.018,mx*.024,1,0,0);
  c.scale(k,k);
- c.drawImage(art,-450,-500,900,1000);
  // A thin, moving read line. The scan exposes a strip of the original contour.
  const y=65+Math.sin(sec*.48)*254;
  c.save();
  c.beginPath();c.rect(-430,y-4,860,8);c.clip();
- c.globalCompositeOperation='source-atop';
- c.drawImage(art,-441,-500,900,1000);
+ if(art.complete&&art.naturalWidth)c.drawImage(art,-441,-500,900,1000);
  c.restore();
  const beam=c.createLinearGradient(-413,0,465,0);
  for(let [u,col] of [[0,'#b9ff4200'],[.31,'#b9ff42c0'],[.67,'#dcffab'],[1,'#b9ff4200']])beam.addColorStop(u,col);
@@ -349,7 +269,8 @@ function paint(t,sec,reduced){
  still=reduced;
  mx=still?0:mix(mx,mouseX,.095);my=still?0:mix(my,mouseY,.095);
  if(still){sec=0;t=t<4?0:t<13?8:t<22?18:t<31?27:t<41?36:t<52?46:t<62?56:70}
- c.setTransform(D,0,0,D,0,0);c.fillStyle=black;c.fillRect(0,0,W,H);
+ c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+ art.hidden=t>=5.5&&t<=61.5;
  const scrim=phase(2,6,t)-phase(61.7,65.4,t);
  sparks(sec,1-.89*scrim);
  // Make chapter transitions readable at any scroll velocity.
@@ -358,19 +279,18 @@ function paint(t,sec,reduced){
    if(into-out<=0)return;
    c.save();c.globalAlpha=into-out;
    c.translate(X,Y);const zoom=1+(1-into)*.18-out*.08;
-   c.scale(zoom,zoom);c.translate(-X,-Y);draw(t);c.restore();
+   c.scale(zoom,zoom);c.translate(-X,-Y);draw(t,zoom);c.restore();
  }
- shot(-2,-1,2.6,5.5,()=>sculpture(sec));
+ shot(-2,-1,2.6,5.5,(_,zoom)=>sculpture(sec,false,zoom));
  shot(3.1,5.7,12.1,15.1,press);
  if(t>=12.5&&t<33)editor(t);
  shot(31,32.9,40.5,43,construction);
  shot(40.3,43.1,51.6,54,packet);
  shot(51.8,54.3,61.1,64.6,copies);
- shot(61.5,64.5,73,74,()=>sculpture(sec,true));
+ shot(61.5,64.5,73,74,(_,zoom)=>sculpture(sec,true,zoom));
 }
 document.addEventListener('pointermove',e=>{
  mouseX=e.clientX/innerWidth-.5;mouseY=e.clientY/innerHeight-.5;
 });
-document.fonts.ready.then(()=>{art=null});
 window.film={paint,resize};
 })();

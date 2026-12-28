@@ -60,9 +60,39 @@ class Story(unittest.TestCase):
         self.assertTrue(all(name.is_visible() for name in names))
         p.click("#chapters button:nth-child(5)")
         p.wait_for_selector('.scene.current[data-name="Inside the g"]')
+        p.wait_for_selector("#hero-g", state="hidden")
         p.keyboard.press("ArrowRight")
         p.wait_for_selector('.scene.current[data-name="Signed record"]')
+        p.click(".chapterbtn")
+        p.click("#chapters button:first-child")
+        p.wait_for_selector("#hero-g", state="visible")
         self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_g_without_javascript(self):
+        p = self.browser.new_page(
+            offline=True, java_script_enabled=False, viewport={"width": 390, "height": 664}
+        )
+        try:
+            p.goto((SITE / "index.html").as_uri())
+            image = p.locator("#hero-g")
+            self.assertGreater(image.evaluate("e=>e.naturalWidth"), 0)
+            box = image.bounding_box()
+            self.assertGreater(box["width"], 210)
+            self.assertLess(box["y"] + box["height"], p.locator("h1").bounding_box()["y"])
+            p.goto((SITE / "studio.html").as_uri())
+            self.assertGreater(p.locator("#ink path").bounding_box()["height"], 100)
+        finally:
+            p.close()
+
+    def test_studio_without_pixel_access(self):
+        p = self.page
+        p.add_init_script(
+            "CanvasRenderingContext2D.prototype.getImageData=()=>{throw new DOMException('Blocked')}"
+        )
+        p.goto((SITE / "studio.html").as_uri())
+        p.wait_for_function("sourceOK")
+        self.assertEqual(p.locator("#ink path").get_attribute("fill"), "url(#silverDots)")
+        self.assertEqual(p.locator("#ink circle").count(), 2)
 
     def test_play_and_pause(self):
         p = self.page
@@ -95,12 +125,15 @@ class Story(unittest.TestCase):
         p.wait_for_selector("#story")
 
     def test_studio_phone(self):
-        for width in [320, 390]:
+        for width, height in [(320, 568), (375, 510), (390, 664), (320, 844), (390, 844)]:
             p = self.page
-            p.set_viewport_size({"width": width, "height": 844})
+            p.set_viewport_size({"width": width, "height": height})
             p.goto((SITE / "studio.html").as_uri())
             p.wait_for_function("sourceOK")
             p.evaluate("document.fonts.ready")
+            glyph = p.locator("#ink path").bounding_box()
+            self.assertGreater(glyph["height"], 90)
+            self.assertLessEqual(glyph["y"] + glyph["height"], height)
             self.assertTrue(
                 p.locator("#code").evaluate(
                     "e=>e.scrollWidth<=e.clientWidth && e.scrollHeight<=e.clientHeight"
@@ -118,6 +151,16 @@ class Story(unittest.TestCase):
                 p.locator("#deck").bounding_box()["y"],
                 p.locator("#inspector").bounding_box()["y"],
             )
+
+    def test_studio_landscape(self):
+        p = self.page
+        p.set_viewport_size({"width": 667, "height": 375})
+        p.goto((SITE / "studio.html").as_uri())
+        p.wait_for_function("sourceOK")
+        glyph = p.locator("#ink path").bounding_box()
+        self.assertGreater(glyph["height"], 100)
+        self.assertLessEqual(glyph["y"] + glyph["height"], 375)
+        self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 667)
 
     def test_specimen(self):
         p = self.page

@@ -46,9 +46,11 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:1px;width:100%;he
 .download{padding:0 1.12em;height:42px}
 .download:hover,.btn:hover{background:#191c19;color:white;border-color:#b3b8b5}
 .menubtn{display:none}
-#story{height:900svh}
-.screen{position:sticky;top:0;height:100dvh;isolation:isolate;background:var(--bg)}
-#film{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#story{height:900vh;height:900svh}
+.screen{position:sticky;top:0;height:100vh;height:100dvh;isolation:isolate;background:var(--bg)}
+.artboard{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#hero-g{position:absolute;left:73.6%;top:51%;width:min(63.83vw,75.63vh);height:auto;transform:translate(-50%,-50%)}
+#film{position:absolute;inset:0;width:100%;height:100%}
 .storycopy{position:absolute;left:var(--inset);width:48%;top:var(--head);bottom:var(--foot);display:flex;align-items:center;pointer-events:none}
 .scene{display:none;pointer-events:auto;width:100%;transform-origin:left center}
 .scene.current{display:block}
@@ -147,6 +149,7 @@ footer{font-size:13px;padding:44px 0;color:var(--ash)}
  .tools{gap:3.8vw}
  .download{height:36px;padding:0 .82em;gap:.5em}
  #sound{min-width:24px}
+ #hero-g{left:50%;top:31%;width:min(109.76vw,43.69vh);width:min(109.76vw,43.69dvh)}
  .storycopy{top:53.8%;left:var(--inset);width:calc(100% - 2 * var(--inset));text-align:center}
  .scene{transform-origin:center}
 
@@ -200,6 +203,7 @@ footer{font-size:13px;padding:44px 0;color:var(--ash)}
 .record dd{margin:0;color:var(--ash)}
 @media(max-width:900px){.record{grid-template-columns:1fr;gap:.3em}.record dt{margin-top:1em}}
 @media(orientation:portrait) and (max-height:710px){
+ #hero-g{top:max(29.1%,70px + 17.8%);width:min(109.76vw,40.54vh);width:min(109.76vw,40.54dvh)}
  .storycopy{top:50%}
  .scene p,.hero p{font-size:clamp(13px,2.25svh,16px);margin-top:.9em;line-height:1.4}
  .actions{margin-top:2svh}
@@ -212,4 +216,20 @@ footer{font-size:13px;padding:44px 0;color:var(--ash)}
  .scene:last-child .icon{display:none}
  .transport{gap:20px}
  .transport-btn{min-width:36px}.transport-btn>span,.chapterbtn>span{display:none}
+}
+
+@supports not (height: 100svh){
+ :root{--head:72px;--foot:74px}
+ h1{font-size:min(7.18vw,13.6vh)}
+ h2{font-size:min(5.6vw,10vh)}
+ p{font-size:16px}
+ .btn{height:48px}
+ .actions{margin-top:26px}
+ @media(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5){
+  :root{--head:58px;--foot:58px}
+  h1{font-size:min(13.38vw,8vh)}
+  h2{font-size:min(9.4vw,5.5vh)}
+  .btn{height:42px}
+  .actions{margin-top:18px}
+ }
 }

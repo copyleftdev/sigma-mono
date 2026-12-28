@@ -15,6 +15,7 @@ def encoded(name):
 
 def build(target):
     html = (DIST / "index.html").read_text()
+    html = re.sub(r'(story\.css|film\.js|story\.js)\?v=\d+', r'\1', html)
     css = (DIST / "story.css").read_text()
     html = re.sub('<link rel="preload".*?>', "", html)
     for face in (DIST / "fonts").glob("*.woff2"):
@@ -23,7 +24,7 @@ def build(target):
     html = html.replace(
         '<link rel="stylesheet" href="story.css">', "<style>" + css + "</style>"
     )
-    for name, mime in [("signal.mp3", "audio/mpeg"), ("mark.svg", "image/svg+xml")]:
+    for name, mime in [("signal.mp3", "audio/mpeg"), ("mark.svg", "image/svg+xml"), ("sigma-g.webp", "image/webp")]:
         html = html.replace(f'"{name}"', f'"data:{mime};base64,{encoded(name)}"')
     archive = "SigmaMono-v0.2.zip"
     html = html.replace(

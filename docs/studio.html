@@ -258,14 +258,14 @@ summary::-webkit-details-marker{display:none}
  #workspace{display:flex;flex-direction:column}
  #split,#expand{display:none}
  main{height:auto;min-height:0}
- .editor{height:clamp(344px,46dvh,440px)}
+ .editor{height:344px;height:clamp(344px,46dvh,440px)}
  .page{padding-block:16px 12px}
  .toolbar,.readout,.glyph-foot,.inspect-head{padding-inline:var(--pad)}
  .files{padding-right:2vw}
  #examples{gap:4vw}
  #examples button{font-size:.88rem}
  .actions button{min-width:34px}
- #inspector{height:clamp(390px,58svh,560px);border-top:1px solid var(--edge)}
+ #inspector{height:390px;height:clamp(390px,58svh,560px);border-top:1px solid var(--edge)}
  .readGlyph{left:var(--pad);top:14px}
  #editHint{display:none}
  #typePanel{display:inline-flex;padding-inline:4px;gap:7px}
@@ -362,6 +362,41 @@ summary::-webkit-details-marker{display:none}
  .editor-foot{font-size:.7rem}
  #mini{width:56px;height:62px}
  .mark-row{gap:8px}
+}
+/* Keep the entire selected glyph above the bottom browser bar on short phones. */
+@media(max-width:660px) and (max-height:795px) and (orientation:portrait){
+ .editor{height:221px;height:clamp(221px,100svh - 448px,333px)}
+ .page{padding-block:9px 6px}
+ #inspector{height:328px;height:clamp(328px,100svh - 302px,385px)}
+}
+@media(max-width:660px) and (max-height:567px) and (orientation:portrait){
+ :root{--tab:40px;--read:34px}
+ .editor{height:185px}
+ #inspector{height:306px}
+}
+@media(min-width:560px) and (max-width:860px) and (max-height:540px) and (orientation:landscape){
+ :root{--pad:12px;--tab:42px;--read:36px;--bar:52px}
+ nav{flex-wrap:nowrap;gap:8px;padding-inline:max(var(--pad),env(safe-area-inset-left))}
+ h1,.storyLink,nav .download small{display:none}
+ .brand{font-size:1rem;gap:6px}
+ .brand svg{width:24px}
+ .tabs{order:0;width:auto;flex:1;height:var(--bar)}
+ .tabs a{font-size:.8rem;gap:6px;padding-inline:4px}
+ nav .primary{margin-block:6px}
+ :root{scroll-padding-top:var(--bar)}
+ body[data-tool=proof]:not(.adjusting) #workspace{display:grid;grid-template-columns:56% 44%}
+ .editor,#inspector{height:clamp(280px,100svh - var(--bar),408px)}
+ #inspector{border-top:0;border-left:1px solid var(--rule)}
+ .page{padding-block:9px}
+ #examples{gap:1.5vw}
+ #examples button{font-size:.76rem}
+ .actions button{min-width:27px}
+ .inspect-head h2{font-size:.82rem}
+ .view{gap:0}
+ .glyph-foot{font-size:.71rem}
+}
+@media(min-width:560px) and (max-width:640px) and (max-height:540px){
+ .actions #copyCode,.tabs svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(forced-colors:active){#colored{visibility:hidden}#code{color:CanvasText}input[type=checkbox],input[type=range]{appearance:auto}}
@@ -500,7 +535,16 @@ summary::-webkit-details-marker{display:none}
    <div class="stage" id="stage" data-mode="particles">
     <div id="art">
      <canvas id="particles" aria-hidden="true"></canvas>
-     <svg id="outline" role="img" aria-label="Selected glyph with its start points"></svg>
+     <svg id="outline" role="img" aria-label="Lowercase g" viewBox="-270 -858.5 1130 1400">
+      <defs>
+       <pattern id="silverDots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <rect width="22" height="22" fill="#222825"/>
+        <rect x="1" y="1" width="8" height="8" rx="4" fill="#f4f6f5"/>
+        <rect x="11" y="11" width="10" height="10" rx="5" fill="#adb6b2"/>
+       </pattern>
+      </defs>
+      <g id="ink"><path transform="scale(1,-1)" fill="url(#silverDots)" stroke="#e4ece7" stroke-width="4" d="M191 -123Q220 -132 279 -132Q367 -132 401 -100Q437 -67 437 21V67Q427 58 417 50Q358 6 282 6Q174 6 120 72Q70 132 70 249V282Q70 401 121 465Q175 532 276 532Q356 532 413 500Q425 493 437 484V522H520V21Q520 -40 506 -84Q490 -131 457 -162Q425 -191 378 -204Q336 -215 279 -215Q244 -215 220 -213Q190 -210 166 -202Q113 -186 69 -140L129 -82Q158 -113 191 -123ZM186 413Q153 372 153 282V249Q153 162 184 124Q213 89 282 89Q308 89 330 96Q349 103 367 117Q384 129 402 150Q414 162 437 190V370Q422 388 409 400Q390 417 372 428Q334 449 276 449Q215 449 186 413Z"/></g>
+     </svg>
     </div>
     <div class="readGlyph"><span id="glyphName"></span><span id="width">600 units</span></div>
     <div class="nudge">
@@ -906,7 +950,22 @@ const examples={
     '░▒▓█  ▁▂▃▄▅▆▇█  ⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏  ╭─┬─╮'
   ]
 };
-if(matchMedia('(max-width:710px)').matches) {
+if(matchMedia('(max-width:660px) and (max-height:567px) and (orientation:portrait)').matches) {
+  examples.TypeScript=[
+    '// Inspect a glyph',
+    'const g = font.get("g");',
+    'const paths = g.contours.length;',
+    'console.log(paths);'
+  ];
+} else if(matchMedia('(max-width:660px) and (max-height:795px) and (orientation:portrait), (max-width:980px) and (max-height:540px)').matches) {
+  examples.TypeScript=[
+    'const g = font.get("g");',
+    'function inspect(g: Glyph) {',
+    '  return g.contours.length;',
+    '}',
+    'console.log(inspect(g));'
+  ];
+} else if(matchMedia('(max-width:710px)').matches) {
   examples.TypeScript=[
     '// Inspect a glyph',
     'const glyph = font.get("g");',
@@ -947,7 +1006,7 @@ function highlight(){
 }
 function position(){
   const lines=code.value.slice(0,code.selectionStart).split('\n');
-  $('location').textContent='Ln '+lines.length+'   Col '+(lines.at(-1).length+1);
+  $('location').textContent='Ln '+lines.length+'   Col '+(lines[lines.length-1].length+1);
 }
 function syncScroll(){
   colored.scrollTop=code.scrollTop;colored.scrollLeft=code.scrollLeft;gutter.scrollTop=code.scrollTop;
@@ -967,7 +1026,7 @@ document.addEventListener('selectionchange',position);
 $('reset').onclick=()=>{delete edits[current];loadSample(current);};
 loadSample(current);
 function initialSize(){
-  if(innerWidth<=480)return 14;
+  if(innerWidth<=480||innerHeight<=540)return 14;
   if(innerWidth<=860)return 15;
   return Math.max(14,Math.min(24,Math.floor((innerWidth*.6-12)/28),Math.floor((innerHeight-365)/18.2)));
 }
@@ -1269,9 +1328,13 @@ function drawStage(enter){
   const base=Math.min((w-72)/Math.max(r-l,650),(h-114)/Math.max(b-t,742));
   const k=Math.max(.01,base*zoom),cx=w/2+panX,cy=h/2-3+panY;
   const tx=cx-midX*k,ty=cy-midY*k;
+  outline.setAttribute('viewBox',[-tx/k,-ty/k,w/k,h/k].join(' '));
+  const inkLayer=$('ink');
+  const fallback=()=>{inkLayer.innerHTML=path?'<path d="'+path+'" fill="url(#silverDots)" stroke="#e4ece7" stroke-width="'+1/k+'"/>':''};
   const dpr=Math.min(devicePixelRatio||1,2.5);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   const a=canvas.getContext('2d');
+  if(!a)return fallback();
   a.setTransform(dpr,0,0,dpr,0,0);
   a.fillStyle='#343a38';
   const pitch=25;
@@ -1295,14 +1358,20 @@ function drawStage(enter){
   for(const x of [tx,tx+600*k])for(const y of [ty,ty-522*k]){
     line(x-4,y,x+4,y,'#606960');line(x,y-4,x,y+4,'#606960');
   }
+  let textured=false;
   if(mode==='particles'&&path){
-    const {img,x0,y0,W,H}=silver();
-    a.drawImage(img,tx+x0*k,ty+y0*k,W*k,H*k);
+    // Some mobile browsers block pixel reads. Keep the same live outline in SVG.
+    try{
+      const {img,x0,y0,W,H}=silver();
+      a.drawImage(img,tx+x0*k,ty+y0*k,W*k,H*k);
+      textured=true;
+    }catch(error){
+      if(!(error instanceof DOMException || error instanceof TypeError))throw error;
+    }
   }
-  outline.setAttribute('viewBox',[-tx/k,-ty/k,w/k,h/k].join(' '));
   let ink='';
   if(path){
-    const fill=mode==='solid'?'#f2f5f2':mode==='outline'?'#b9ff4212':'#f6fff609';
+    const fill=mode==='solid'?'#f2f5f2':mode==='outline'?'#b9ff4212':textured?'#f6fff609':'url(#silverDots)';
     ink='<path d="'+path+'" fill="'+fill+'" stroke="#e4ece7" stroke-width="'+(mode==='particles'?.95:1.45)/k+'"/>';
     if(mode==='outline'){
       for(const p of parts){
@@ -1337,7 +1406,7 @@ function drawStage(enter){
       a.strokeStyle='#b9ff42';a.beginPath();a.arc(u,v,8.2,0,2*Math.PI);a.stroke();
     }
   }
-  outline.innerHTML=ink;
+  inkLayer.innerHTML=ink;
   art.classList.toggle('zoomed',zoom>1);
   $('scale').textContent=Math.round(zoom*100)+'%';
   $('smaller').disabled=zoom<=.5;$('larger').disabled=zoom>=4;
@@ -1375,7 +1444,7 @@ art.onlostpointercapture=()=>{grab=null};
 
 // All three workspaces share the selection and the active font.
 function reveal(c){
-  if(!Object.hasOwn(cmap,c)||selected===c)return;
+  if(!Object.prototype.hasOwnProperty.call(cmap,c)||selected===c)return;
   selected=c;
   const group=groupOf.get(c);
   if(group&&($('category').value!==group||$('search').value)){

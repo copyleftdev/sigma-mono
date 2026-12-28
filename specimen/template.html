@@ -141,7 +141,16 @@
    <div class="stage" id="stage" data-mode="particles">
     <div id="art">
      <canvas id="particles" aria-hidden="true"></canvas>
-     <svg id="outline" role="img" aria-label="Selected glyph with its start points"></svg>
+     <svg id="outline" role="img" aria-label="Lowercase g" viewBox="-270 -858.5 1130 1400">
+      <defs>
+       <pattern id="silverDots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <rect width="22" height="22" fill="#222825"/>
+        <rect x="1" y="1" width="8" height="8" rx="4" fill="#f4f6f5"/>
+        <rect x="11" y="11" width="10" height="10" rx="5" fill="#adb6b2"/>
+       </pattern>
+      </defs>
+      <g id="ink"><path transform="scale(1,-1)" fill="url(#silverDots)" stroke="#e4ece7" stroke-width="4" d="{{INITIAL_G}}"/></g>
+     </svg>
     </div>
     <div class="readGlyph"><span id="glyphName"></span><span id="width">600 units</span></div>
     <div class="nudge">

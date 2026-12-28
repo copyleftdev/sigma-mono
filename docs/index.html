@@ -17,8 +17,8 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/SigmaMono-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/SigmaMono-Medium.woff2" crossorigin>
-<link rel="stylesheet" href="story.css">
-<script defer src="regular.js"></script><script defer src="film.js"></script><script defer src="story.js"></script>
+<link rel="stylesheet" href="story.css?v=2">
+<script defer src="regular.js"></script><script defer src="film.js?v=2"></script><script defer src="story.js?v=2"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,10 @@
 <main>
  <div id="story">
   <div class="screen">
-   <canvas id="film" aria-hidden="true"></canvas>
+   <div class="artboard" aria-hidden="true">
+    <img id="hero-g" src="sigma-g.webp" width="1440" height="1600" fetchpriority="high" alt="">
+    <canvas id="film"></canvas>
+   </div>
    <div class="storycopy">
     <section class="scene current hero" data-time="0" data-name="Sigma Mono">
      <h1>Sigma Mono<span class="cursor"></span></h1>

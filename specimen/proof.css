@@ -250,14 +250,14 @@ summary::-webkit-details-marker{display:none}
  #workspace{display:flex;flex-direction:column}
  #split,#expand{display:none}
  main{height:auto;min-height:0}
- .editor{height:clamp(344px,46dvh,440px)}
+ .editor{height:344px;height:clamp(344px,46dvh,440px)}
  .page{padding-block:16px 12px}
  .toolbar,.readout,.glyph-foot,.inspect-head{padding-inline:var(--pad)}
  .files{padding-right:2vw}
  #examples{gap:4vw}
  #examples button{font-size:.88rem}
  .actions button{min-width:34px}
- #inspector{height:clamp(390px,58svh,560px);border-top:1px solid var(--edge)}
+ #inspector{height:390px;height:clamp(390px,58svh,560px);border-top:1px solid var(--edge)}
  .readGlyph{left:var(--pad);top:14px}
  #editHint{display:none}
  #typePanel{display:inline-flex;padding-inline:4px;gap:7px}
@@ -354,6 +354,41 @@ summary::-webkit-details-marker{display:none}
  .editor-foot{font-size:.7rem}
  #mini{width:56px;height:62px}
  .mark-row{gap:8px}
+}
+/* Keep the entire selected glyph above the bottom browser bar on short phones. */
+@media(max-width:660px) and (max-height:795px) and (orientation:portrait){
+ .editor{height:221px;height:clamp(221px,100svh - 448px,333px)}
+ .page{padding-block:9px 6px}
+ #inspector{height:328px;height:clamp(328px,100svh - 302px,385px)}
+}
+@media(max-width:660px) and (max-height:567px) and (orientation:portrait){
+ :root{--tab:40px;--read:34px}
+ .editor{height:185px}
+ #inspector{height:306px}
+}
+@media(min-width:560px) and (max-width:860px) and (max-height:540px) and (orientation:landscape){
+ :root{--pad:12px;--tab:42px;--read:36px;--bar:52px}
+ nav{flex-wrap:nowrap;gap:8px;padding-inline:max(var(--pad),env(safe-area-inset-left))}
+ h1,.storyLink,nav .download small{display:none}
+ .brand{font-size:1rem;gap:6px}
+ .brand svg{width:24px}
+ .tabs{order:0;width:auto;flex:1;height:var(--bar)}
+ .tabs a{font-size:.8rem;gap:6px;padding-inline:4px}
+ nav .primary{margin-block:6px}
+ :root{scroll-padding-top:var(--bar)}
+ body[data-tool=proof]:not(.adjusting) #workspace{display:grid;grid-template-columns:56% 44%}
+ .editor,#inspector{height:clamp(280px,100svh - var(--bar),408px)}
+ #inspector{border-top:0;border-left:1px solid var(--rule)}
+ .page{padding-block:9px}
+ #examples{gap:1.5vw}
+ #examples button{font-size:.76rem}
+ .actions button{min-width:27px}
+ .inspect-head h2{font-size:.82rem}
+ .view{gap:0}
+ .glyph-foot{font-size:.71rem}
+}
+@media(min-width:560px) and (max-width:640px) and (max-height:540px){
+ .actions #copyCode,.tabs svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(forced-colors:active){#colored{visibility:hidden}#code{color:CanvasText}input[type=checkbox],input[type=range]{appearance:auto}}

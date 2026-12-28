@@ -52,7 +52,22 @@ const examples={
     '░▒▓█  ▁▂▃▄▅▆▇█  ⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏  ╭─┬─╮'
   ]
 };
-if(matchMedia('(max-width:710px)').matches) {
+if(matchMedia('(max-width:660px) and (max-height:567px) and (orientation:portrait)').matches) {
+  examples.TypeScript=[
+    '// Inspect a glyph',
+    'const g = font.get("g");',
+    'const paths = g.contours.length;',
+    'console.log(paths);'
+  ];
+} else if(matchMedia('(max-width:660px) and (max-height:795px) and (orientation:portrait), (max-width:980px) and (max-height:540px)').matches) {
+  examples.TypeScript=[
+    'const g = font.get("g");',
+    'function inspect(g: Glyph) {',
+    '  return g.contours.length;',
+    '}',
+    'console.log(inspect(g));'
+  ];
+} else if(matchMedia('(max-width:710px)').matches) {
   examples.TypeScript=[
     '// Inspect a glyph',
     'const glyph = font.get("g");',
@@ -93,7 +108,7 @@ function highlight(){
 }
 function position(){
   const lines=code.value.slice(0,code.selectionStart).split('\n');
-  $('location').textContent='Ln '+lines.length+'   Col '+(lines.at(-1).length+1);
+  $('location').textContent='Ln '+lines.length+'   Col '+(lines[lines.length-1].length+1);
 }
 function syncScroll(){
   colored.scrollTop=code.scrollTop;colored.scrollLeft=code.scrollLeft;gutter.scrollTop=code.scrollTop;
@@ -113,7 +128,7 @@ document.addEventListener('selectionchange',position);
 $('reset').onclick=()=>{delete edits[current];loadSample(current);};
 loadSample(current);
 function initialSize(){
-  if(innerWidth<=480)return 14;
+  if(innerWidth<=480||innerHeight<=540)return 14;
   if(innerWidth<=860)return 15;
   return Math.max(14,Math.min(24,Math.floor((innerWidth*.6-12)/28),Math.floor((innerHeight-365)/18.2)));
 }
@@ -415,9 +430,13 @@ function drawStage(enter){
   const base=Math.min((w-72)/Math.max(r-l,650),(h-114)/Math.max(b-t,742));
   const k=Math.max(.01,base*zoom),cx=w/2+panX,cy=h/2-3+panY;
   const tx=cx-midX*k,ty=cy-midY*k;
+  outline.setAttribute('viewBox',[-tx/k,-ty/k,w/k,h/k].join(' '));
+  const inkLayer=$('ink');
+  const fallback=()=>{inkLayer.innerHTML=path?'<path d="'+path+'" fill="url(#silverDots)" stroke="#e4ece7" stroke-width="'+1/k+'"/>':''};
   const dpr=Math.min(devicePixelRatio||1,2.5);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   const a=canvas.getContext('2d');
+  if(!a)return fallback();
   a.setTransform(dpr,0,0,dpr,0,0);
   a.fillStyle='#343a38';
   const pitch=25;
@@ -441,14 +460,20 @@ function drawStage(enter){
   for(const x of [tx,tx+600*k])for(const y of [ty,ty-522*k]){
     line(x-4,y,x+4,y,'#606960');line(x,y-4,x,y+4,'#606960');
   }
+  let textured=false;
   if(mode==='particles'&&path){
-    const {img,x0,y0,W,H}=silver();
-    a.drawImage(img,tx+x0*k,ty+y0*k,W*k,H*k);
+    // Some mobile browsers block pixel reads. Keep the same live outline in SVG.
+    try{
+      const {img,x0,y0,W,H}=silver();
+      a.drawImage(img,tx+x0*k,ty+y0*k,W*k,H*k);
+      textured=true;
+    }catch(error){
+      if(!(error instanceof DOMException || error instanceof TypeError))throw error;
+    }
   }
-  outline.setAttribute('viewBox',[-tx/k,-ty/k,w/k,h/k].join(' '));
   let ink='';
   if(path){
-    const fill=mode==='solid'?'#f2f5f2':mode==='outline'?'#b9ff4212':'#f6fff609';
+    const fill=mode==='solid'?'#f2f5f2':mode==='outline'?'#b9ff4212':textured?'#f6fff609':'url(#silverDots)';
     ink='<path d="'+path+'" fill="'+fill+'" stroke="#e4ece7" stroke-width="'+(mode==='particles'?.95:1.45)/k+'"/>';
     if(mode==='outline'){
       for(const p of parts){
@@ -483,7 +508,7 @@ function drawStage(enter){
       a.strokeStyle='#b9ff42';a.beginPath();a.arc(u,v,8.2,0,2*Math.PI);a.stroke();
     }
   }
-  outline.innerHTML=ink;
+  inkLayer.innerHTML=ink;
   art.classList.toggle('zoomed',zoom>1);
   $('scale').textContent=Math.round(zoom*100)+'%';
   $('smaller').disabled=zoom<=.5;$('larger').disabled=zoom>=4;
@@ -521,7 +546,7 @@ art.onlostpointercapture=()=>{grab=null};
 
 // All three workspaces share the selection and the active font.
 function reveal(c){
-  if(!Object.hasOwn(cmap,c)||selected===c)return;
+  if(!Object.prototype.hasOwnProperty.call(cmap,c)||selected===c)return;
   selected=c;
   const group=groupOf.get(c);
   if(group&&($('category').value!==group||$('search').value)){
